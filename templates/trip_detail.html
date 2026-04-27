@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="padding:40px;">
+
+    <!-- IMAGE -->
+    <img src="{{ trip.image.url }}" style="width:100%; max-height:400px; object-fit:cover; border-radius:20px;">
+
+    <!-- TITLE -->
+    <h1 style="margin-top:20px; color:#1b5e20; font-weight:900;">
+        {{ trip.name }}
+    </h1>
+
+    <!-- DESCRIPTION -->
+    <p style="margin-top:10px; font-size:16px; color:#555;">
+        {{ trip.description }}
+    </p>
+
+    <!-- DETAILS -->
+    <div style="margin-top:20px;">
+        <p><b>💰 Price:</b> ₹{{ trip.price }}</p>
+        <p><b>📅 Travel Date:</b> {{ trip.travel_date }}</p>
+        <p><b>🪑 Available Seats:</b> {{ trip.available_seats }}</p>
+    </div>
+
+    <!-- ITINERARY -->
+    {% if trip.itinerary %}
+        <a href="{{ trip.itinerary.url }}" download
+           style="display:inline-block; margin-top:15px; color:#1b5e20;">
+            📄 Download Full Itinerary
+        </a>
+    {% endif %}
+
+    <br><br>
+
+    <!-- PAY NOW BUTTON -->
+    <a href="{% url 'uct_payment' trip.id %}"
+       style="padding:12px 25px; background:#2e7d32; color:white; border-radius:10px; text-decoration:none;">
+        Pay Now
+    </a>
+
+</div>
+
+{% endblock %}

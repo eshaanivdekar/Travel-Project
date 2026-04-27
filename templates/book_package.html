@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+body {
+  background: #f5efe6;
+}
+
+.booking-container {
+  max-width: 550px;
+  margin: 60px auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.booking-container h2 {
+  text-align: center;
+  color: #1b5e20;
+  margin-bottom: 10px;
+}
+
+.package-info {
+  background: #f1f8f4;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.package-info h4 {
+  margin: 0;
+  color: #2e7d32;
+}
+
+.package-info p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+label {
+  margin-top: 10px;
+  display: block;
+  font-weight: 600;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #1b5e20;
+}
+
+.success-msg {
+  text-align: center;
+  color: green;
+  margin-top: 15px;
+  font-weight: 600;
+}
+</style>
+
+<div class="booking-container">
+
+  <h2>Customize Your Package ✨</h2>
+
+  <!-- PACKAGE INFO -->
+  <div class="package-info">
+    <h4>{{ package.name }}</h4>
+    <p>{{ package.description }}</p>
+    <p><b>Price:</b> ₹{{ package.price }}</p>
+  </div>
+
+  <!-- FORM -->
+  <form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="name" placeholder="Your Name" required>
+
+    <input type="email" name="email" placeholder="Your Email" required>
+
+    <label>Travel Date:</label>
+    <input type="date" name="travel_date" required>
+
+    <label>No. of People:</label>
+    <input type="number" name="people" min="1" placeholder="Enter number of people" required>
+
+    <button type="submit">Confirm Booking ✈️</button>
+
+  </form>
+
+  {% if success %}
+    <p class="success-msg">
+      ✅ Thank you! We will contact you soon.
+    </p>
+  {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+body {
+  background: #f5f5dc;
+  font-family: 'Poppins', sans-serif;
+}
+
+.booking-container {
+  margin-top: 40px;
+}
+
+.booking-card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.status {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.pending {
+  background: #facc15;
+  color: black;
+}
+
+.confirmed {
+  background: #22c55e;
+  color: white;
+}
+
+.cancelled {
+  background: #ef4444;
+  color: white;
+}
+
+.empty-box {
+  text-align: center;
+  padding: 50px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+</style>
+
+<div class="container booking-container">
+
+  <h2 class="text-center mb-4" style="color:#14532d; font-weight:800;">
+    🌍 My Bookings
+  </h2>
+
+  {% if bookings %}
+
+    {% for booking in bookings %}
+    <div class="booking-card">
+
+      <h4>{{ booking.package.name }}</h4>
+
+      <p>
+        📅 <strong>Travel Date:</strong> {{ booking.travel_date }}
+      </p>
+
+      <p>
+        👥 <strong>Persons:</strong> {{ booking.persons }}
+      </p>
+
+      <p>
+        💰 <strong>Total:</strong> ₹{{ booking.total_amount }}
+      </p>
+
+      <p>
+        📌 <strong>Status:</strong>
+
+        {% if booking.status == "Pending" %}
+    <span class="status pending">Pending</span>
+
+{% elif booking.status == "Confirmed" %}
+    <span class="status confirmed">Confirmed</span>
+    <a href="/receipt/{{ booking.id }}/" class="btn btn-success">
+        View Receipt
+    </a>
+
+{% else %}
+    <span class="status cancelled">Cancelled</span>
+{% endif %}
+
+    </div>
+    {% endfor %}
+
+  {% else %}
+
+    <div class="empty-box">
+      <p>You have not booked any packages yet 😢</p>
+      <a href="/packages/" class="btn btn-success mt-3">Book Now</a>
+    </div>
+
+  {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+<style>
+body {
+  background: #f5efe6;
+}
+
+.packages {
+  margin-top: 40px;
+}
+
+.packages h2 {
+  color: #1b5e20;
+  font-weight: 900;
+}
+
+/* 👇 MAIN CHANGE HERE (card size control) */
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 200px);
+  gap: 15px;
+  justify-content: center; /* 👈 center align */
+}
+
+/* CARD */
+.package-card {
+  width: 200px; /* 👈 fixed small width */
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.package-card:hover {
+  transform: translateY(-6px);
+}
+
+/* IMAGE */
+.package-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+/* CONTENT */
+.package-content {
+  padding: 8px;
+}
+
+.package-content h5 {
+  font-size: 14px;
+}
+
+.package-content p {
+  font-size: 12px;
+}
+
+/* PRICE */
+.price {
+  font-weight: bold;
+  color: #2e7d32;
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+/* BUTTON */
+.download-btn {
+  display: inline-block;
+  padding: 6px 10px;
+  background: #2e7d32;
+  color: white;
+  border-radius: 8px;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.download-btn:hover {
+  background: #1b5e20;
+}
+
+.book-btn {
+  display: inline-block;
+  padding: 6px 10px;
+  background: #2e7d32;
+  color: white;
+  border-radius: 8px;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.book-btn:hover {
+  background: #e68900;
+}
+</style>
+
+<div class="packages">
+  <h2>Our Packages</h2>
+
+  <div class="package-grid">
+
+    {% for p in packages %}
+<div class="package-card">
+
+  <img src="{{ p.image.url }}">
+
+  <div class="package-content">
+    <h5>{{ p.name }}</h5>
+    <p>{{ p.description }}</p>
+
+    <div class="price">₹{{ p.price }}</div>
+
+    {% if p.itinerary %}
+      <a href="{{ p.itinerary.url }}" class="download-btn" download>
+        Download Itinerary
+      </a>
+    {% endif %}
+
+    <br><br>
+
+    <a href="{% url 'book_package' p.id %}" class="book-btn">
+      Book Now ✈️
+    </a>
+
+  </div>
+
+
+
+{% if success %}
+    <p style="color:green; margin-top:20px;">
+        ✅ Thank you! We will contact you soon.
+    </p>
+{% endif %}
+
+</div>
+{% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,130 @@
+/* ================= GLOBAL ================= */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #fff1f2, #fef9c3, #ecfdf5);
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background: linear-gradient(90deg, #f9a8d4, #fde68a, #86efac) !important;
+  backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 20px;
+  color: #111 !important;
+}
+
+.nav-link {
+  font-weight: 600;
+  color: #111 !important;
+}
+
+.nav-link:hover {
+  color: #ec4899 !important;
+}
+
+/* ================= HERO ================= */
+.hero {
+  height: 85vh;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #fbcfe8, #fde68a, #bbf7d0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  font-weight: 900;
+  color: #111;
+}
+
+.hero-content p {
+  font-size: 18px;
+  color: #444;
+}
+
+/* SEARCH */
+.hero-search {
+  margin-top: 20px;
+}
+
+.hero-search input {
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  margin-right: 10px;
+  width: 220px;
+}
+
+.hero-search button {
+  background: #f472b6;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+}
+
+/* ================= CARDS ================= */
+.card-modern {
+  border: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card-modern:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+.card-modern img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* ================= BUTTON ================= */
+.btn-main {
+  background: linear-gradient(135deg, #f472b6, #fde68a, #4ade80);
+  color: #111;
+  border-radius: 30px;
+  padding: 10px 25px;
+  border: none;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.btn-main:hover {
+  transform: scale(1.05);
+}
+
+/* ================= FORM ================= */
+input, textarea {
+  border-radius: 12px !important;
+  border: 1px solid #ddd !important;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: linear-gradient(90deg, #f9a8d4, #fde68a, #86efac);
+  color: #111;
+  padding: 15px;
+  text-align: center;
+}
+
+/* ================= ANIMATIONS ================= */
+.card-modern {
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
